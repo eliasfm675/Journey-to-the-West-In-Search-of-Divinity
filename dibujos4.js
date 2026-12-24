@@ -1,0 +1,56 @@
+// Dibujos del prólogo (niveles0.js): personajes, jefes, paisajes y la cara de Tang en el marcador.
+Object.assign(DIB, {
+  mono(c, e, t) { // un mono de la Montaña de las Flores y las Frutas
+    const k = Math.sin(t * .08) * 1.2; onda(c, '#8a5a34', 3.4, -7, -14, -20, -14, t * .1, 6); piernas(c, e, '#8a5a34', '#6a4228', 5, 13, 5);
+    F(c, '#a87040', 'M-10,-32 Q0,-38 10,-32 Q15,-20 11,-10 Q0,-4 -11,-10 Q-15,-20 -10,-32Z'); F(c, '#f0d2a8', 'M-2,-30 Q10,-30 9,-18 Q6,-9 -2,-10 Q-7,-20 -2,-30Z', 0); F(c, '#3f9a5e', 'M-13,-16 L-6,-4 L-2,-13 L2,-3 L6,-13 L11,-5 L13,-17 Q0,-11 -13,-16Z', 1.2);
+    M(c, '#8a5a34', 4.6, -8, -28, -16, -22, -12, -15); M(c, '#a87040', 4.6, 8, -28, 17, -28, 19, -38 + k); O(c, '#f7a7a0', 20, -43 + k, 6, 6, 1.4); F(c, '#2f9c82', 'M20,-48 Q24,-55 30,-51 Q26,-46 20,-48Z', 1);
+    c.save(); c.translate(1, -42 + k); O(c, '#8a5a34', -12, 0, 4.6, 5.2); O(c, '#f3b98f', -12, 0, 2, 2.6, 0); O(c, '#a87040', 0, -1, 12.5, 11.5); F(c, '#f0d2a8', 'M2,-5 Q-6,-10 -6,-2 Q-6,3 -3,5 Q0,11 6,9 Q12,7 10,3 Q13,-2 11,-6 Q7,-10 2,-5Z', 1); O(c, TINTA, -1, -1.6, 1.5, 1.9, 0); O(c, TINTA, 7, -1.6, 1.5, 1.9, 0); L(c, TINTA, 1.4, 'M0,4 Q3,7 7,4'); F(c, '#a87040', 'M-4,-12 Q-2,-19 2,-13 Q6,-19 7,-11Z', 1.2); c.restore();
+  },
+  caos(c, e, t) { // Demonio del Caos: armadura negra y un sable enorme
+    const p = e.prep, b = e.fur, k = Math.sin(t * .05), oj = b ? '#ff5a3c' : '#ffd84a'; onda(c, '#6a3fa0', 14, -16, -80, -46, 46, t * .09, 9); onda(c, '#3a2060', 10, -14, -74, -50, 22, t * .09 + 1, 9); piernas(c, e, '#3a3048', '#1b1626', 12, 30, 12);
+    F(c, '#2a2436', 'M-30,-84 Q0,-98 30,-84 Q38,-54 27,-26 Q0,-14 -27,-26 Q-38,-54 -30,-84Z'); L(c, '#6a5f86', 2.2, 'M-28,-68 Q0,-78 30,-68 M-30,-56 Q0,-64 32,-56 M-28,-44 Q0,-52 30,-44'); F(c, '#8a1c3a', 'M-32,-42 Q0,-30 32,-42 L36,-14 L18,-24 L0,-10 L-18,-24 L-36,-14Z'); O(c, '#ffd34d', 1, -62, 9, 9, 1.8); O(c, '#2a2436', 1, -62, 4.6, 4.6, 0); F(c, '#4a4060', 'M-24,-88 L-48,-96 L-40,-70Z M26,-88 L50,-96 L42,-70Z');
+    c.save(); c.translate(4, -102 + k); F(c, '#f3ecd6', 'M-14,-12 Q-36,-20 -34,-44 Q-22,-30 -6,-22Z M16,-12 Q38,-20 36,-44 Q24,-30 8,-22Z'); F(c, '#7a6a9a', 'M-18,4 Q-22,-22 2,-23 Q26,-22 24,4 Q20,20 3,20 Q-14,20 -18,4Z'); F(c, '#2a2436', 'M-20,-6 Q-20,-28 3,-28 Q26,-28 25,-6 Q3,-18 -20,-6Z'); O(c, '#ffd34d', 3, -20, 4, 4, 1.2); ojos(c, -3, 13, -3, 5, oj); L(c, TINTA, 3, 'M-10,-11 L3,-6 M10,-6 L21,-11'); F(c, '#3a1420', p || e.gol ? 'M-7,8 Q4,4 17,8 Q14,20 4,19 Q-6,18 -7,8Z' : 'M-7,9 Q4,6 17,9 Q8,14 -7,9Z', 1.2); F(c, '#fff', 'M-5,9 L-2,2 L1,8Z M10,8 L13,1 L16,8Z', 1); c.restore();
+    const x = p ? 12 : 36, y = p ? -106 : -50; c.save(); c.translate(x, y); c.rotate(p ? -1.9 : e.est === 'carga' ? .1 : -.75); palo(c, 18, 16, '#5a3a2a', 5); F(c, '#dfe6ee', 'M16,-5 L70,-12 Q92,-14 98,-26 Q100,4 76,12 L16,7Z'); L(c, '#8a98ac', 2, 'M20,3 L76,5'); O(c, '#ffd34d', 17, 0, 5, 9, 1.4); O(c, '#ffd34d', 44, -11, 3, 3, 1); O(c, '#ffd34d', 58, -13, 3, 3, 1); c.restore(); M(c, '#4a4060', 12, 20, -74, (20 + x) / 2 + 8, (y - 74) / 2 + 4, x, y); O(c, '#7a6a9a', x, y, 7);
+  },
+  ladron(c, e, t) { ladron(c, e, t, '#4f6b52', '#c8242b'); }, bandido(c, e, t) { c.save(); c.scale(1.18, 1.18); ladron(c, { ...e, gol: e.gol || e.est === 'salto' }, t, '#8a3a24', '#ffb42c', true); c.restore(); },
+  blanco(c, e, t) { DIB.tuolong(c, e, t, ['#f2f8fa', '#5fb4d8', '#bcdbe6']); },
+  cerdo(c, e, t) { DIB.bajie(c, { ...e, prep: 0, cansa: false, embiste: e.est === 'carga', atk: e.est === 'salto' ? .5 : e.prep ? .04 : null, golpe: 0 }, t); if (e.fur) { c.save(); c.globalAlpha *= .5 + .3 * Math.sin(t * .2); O(c, '#fff', 30, -68 - t % 20, 4 + (t % 20) * .3, 3, 0); c.restore(); } },
+  ogro(c, e, t) { DIB.sha(c, { ...e, prep: 0, cansa: false, atk: e.est === 'salto' || e.est === 'carga' ? .55 : e.prep ? .04 : null, golpe: 0 }, t); },
+});
+function ladron(c, e, t, ropa, cinta, jefe) { // salteador de caminos, con pañuelo y sable
+  piernas(c, e, '#5a4a3a', '#2a1f1a', 6, 22, 7); onda(c, cinta, 4, -8, -62, -24, 8, t * .14, 5); F(c, ropa, 'M-13,-50 Q0,-56 13,-50 L16,-18 Q0,-11 -16,-18Z'); F(c, '#e9dcc4', 'M-5,-53 L3,-40 L11,-51Z', 1.1); F(c, cinta, 'M-15,-31 L15,-31 L16,-24 L-16,-24Z', 1.2); M(c, ropa, 7, -9, -46, -18, -36, -10, -30);
+  c.save(); c.translate(2, -62 + Math.sin(t * .07 + (e.x || 0)) * .8); O(c, '#e8b98c', 0, 0, 12, 12.5); F(c, '#2a2028', 'M-12,1 Q-13,5 -8,8 Q2,16 12,7 Q14,2 12,-1 Q4,5 -12,1Z', 1.1); F(c, cinta, 'M-13,-3 Q0,-11 13,-4 L13,-10 Q0,-18 -13,-9Z', 1.3); F(c, '#2a2028', 'M-11,-10 Q-6,-19 2,-16 Q10,-18 12,-10 Q0,-17 -11,-10Z', 1.1); O(c, '#fff', 1, -1.6, 2.4, 2.2, 1); O(c, TINTA, 1.8, -1.6, 1.1, 1.3, 0); O(c, '#fff', 9, -1.6, 2.2, 2.2, 1); O(c, TINTA, 9.8, -1.6, 1.1, 1.3, 0); L(c, TINTA, 1.8, 'M-2,-6 L4,-4 M7,-4 L12,-6'); if (jefe) { L(c, '#a83a2a', 1.8, 'M6,-8 L12,4'); F(c, '#ffd34d', 'M-3,-17 L0,-26 L4,-18Z', 1.1); } c.restore();
+  arma(c, e, ropa, 7, 8, -46, () => { palo(c, 8, 6, '#5a3a2a', 4); F(c, '#dfe6ee', 'M6,-3 L30,-6 Q42,-7 46,-14 Q47,2 32,6 L6,4Z'); O(c, '#ffd34d', 6, 0, 2.6, 6, 1.1); });
+}
+Object.assign(DECO, {
+  cascada(c, t) { // cortina de agua que cae de una peña
+    F(c, '#3f8f7c', 'M-84,4 Q-92,-150 -58,-236 Q-20,-272 22,-262 Q74,-244 82,-160 Q92,-60 84,4Z'); F(c, '#7cc49a', 'M-70,-190 Q-50,-252 0,-256 Q58,-250 70,-190 Q0,-226 -70,-190Z', 1.2); F(c, '#1f4f50', 'M-44,4 Q-52,-120 -34,-196 L36,-196 Q52,-120 46,4Z', 1.4);
+    F(c, '#bfeaf2', 'M-38,4 Q-42,-110 -28,-200 Q0,-212 30,-200 Q42,-110 40,4Z', 0); c.save(); c.beginPath(); c.rect(-38, -200, 76, 204); c.clip(); c.strokeStyle = '#fff'; c.lineWidth = 3; for (let i = 0; i < 9; i++) { const x = -34 + i * 8.6, y = (t * 3.4 + i * 47) % 260 - 230; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 1, y + 58); c.stroke(); } c.restore();
+    nube(c, -18, 0, .8, '#fff', '#a9dbe6'); nube(c, 26, 2, .7, '#fff', '#a9dbe6');
+  },
+  hogar(c, t) { // casa de aldea con luz en la ventana
+    F(c, '#8a6a4a', 'M-74,4 L-74,-8 L74,-8 L74,4Z'); F(c, '#f0e0bc', 'M-62,-8 L-62,-76 L62,-76 L62,-8Z'); L(c, '#7a4a2a', 5, 'M-60,-8 L-60,-76 M-14,-8 L-14,-76 M60,-8 L60,-76 M-60,-44 L-14,-44'); F(c, '#7a3a24', 'M4,-8 L4,-60 L40,-60 L40,-8Z', 1.6); L(c, TINTA, 1.6, 'M22,-60 L22,-8'); O(c, '#ffd34d', 19, -34, 2, 2, 1); F(c, '#ffcf5a', 'M-50,-52 L-50,-68 L-24,-68 L-24,-52Z', 1.6); L(c, '#7a4a2a', 1.8, 'M-41,-68 L-41,-52 M-33,-68 L-33,-52 M-50,-60 L-24,-60');
+    F(c, '#4a5a78', 'M-94,-72 Q-60,-84 -46,-118 L46,-118 Q60,-84 94,-72 L86,-66 L-86,-66Z'); L(c, '#7f93b8', 2, 'M-32,-114 L-50,-74 M-10,-116 L-16,-74 M12,-116 L18,-74 M34,-114 L52,-74'); F(c, '#33405a', 'M-52,-124 L52,-124 L47,-116 L-47,-116Z', 1.3); c.save(); c.globalAlpha *= .22; O(c, '#ffc24a', -37, -60, 34 + Math.sin(t * .07) * 2, 28, 0); c.restore();
+    c.save(); c.translate(62, -64); c.scale(.7, .7); L(c, TINTA, 2, 'M0,-6 L0,2'); F(c, '#e2392c', 'M-9,2 Q-20,16 -9,32 L9,32 Q20,16 9,2Z'); L(c, '#ffb42c', 2, 'M-4,3 Q-9,17 -4,31 M4,3 Q9,17 4,31 M0,32 L0,44'); c.restore();
+  },
+  junco(c, t) { for (const [x, h] of [[-22, 80], [-10, 118], [2, 96], [14, 128], [26, 84]]) { const a = Math.sin(t * .025 + x) * 7; for (const [k, w] of [[TINTA, 5], ['#a8a04a', 2.6]]) { c.beginPath(); c.moveTo(x, 4); c.quadraticCurveTo(x, -h * .5, x + a, -h); c.strokeStyle = k; c.lineWidth = w; c.stroke(); } O(c, '#8a5a34', x + a, -h - 9, 4, 12, 1.4); } },
+  sello(c, t) { // el talismán de Buda sobre la peña
+    F(c, '#9a6a4a', 'M-70,4 Q-84,-60 -52,-104 Q-20,-142 24,-128 Q66,-112 72,-56 Q78,-20 68,4Z', 2); F(c, '#c98f62', 'M-50,-70 Q-34,-124 14,-118 Q52,-108 56,-70 Q10,-100 -50,-70Z', 0); L(c, '#6a4432', 2.4, 'M-54,-30 L-34,-42 L-26,-18 M36,-30 L52,-44 M-8,-10 L10,-18 L22,-6'); c.save(); c.globalAlpha *= .3 + .1 * Math.sin(t * .06); O(c, '#ffe9a8', 2, -72, 44, 50, 0); c.restore(); F(c, '#ffd34d', 'M-15,-104 L19,-106 L20,-36 L-14,-34Z', 1.6); c.save(); c.translate(2.5, -70); c.rotate(-.05); c.fillStyle = '#c8242b'; c.font = "34px 'Ma Shan Zheng','KaiTi',serif"; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('封', 0, 0); c.restore();
+  },
+});
+// Paletas: 11 Flores y Frutas, 12 Cinco Elementos, 13 aldea al caer la noche, 14 río de arena, 15 arroyo helado al amanecer
+CIELO.push(['#4fb8c4', '#fdf3c4'], ['#c9622e', '#fbdc9a'], ['#3b2a5e', '#f08a5a'], ['#b98a3e', '#f7e3ac'], ['#7fa6c9', '#f6e6e0']);
+MONTE.push([['#8fcfc4', '#b9e2bc', '#fdf0c0', '#fffbe0'], ['#3fa08a', '#8fd09a', '#fbe6a0', '#ffe07a'], ['#14806e', '#4fb878', '#f3d78a', '#ffd34d']], [['#d98a5a', '#ecab6e', '#f8d592', '#ffe6b0'], ['#a8502e', '#d0814a', '#f0bd72', '#ffd98a'], ['#6e2c28', '#a8502e', '#dc9450', '#ffc24a']],
+  [['#8a4a78', '#c06a70', '#ee9560', '#ffc08a'], ['#54306a', '#8a4468', '#cc7058', '#ffa860'], ['#2a1e4c', '#4c2a5a', '#8a4a5a', '#e88a50']], [['#d3b070', '#e2c588', '#f4dca2', '#fff0c4'], ['#a87c40', '#c79c58', '#e8c47e', '#ffe6a4'], ['#6e4a2a', '#97693a', '#cc9a54', '#ffd884']], [['#a9c3da', '#c9d9e4', '#f3e8e6', '#ffffff'], ['#6a92b8', '#9fc0d2', '#e6e2e6', '#ffffff'], ['#33608c', '#5f93ac', '#c9d6de', '#ffe9c0']]);
+ROCA.push(['#58b86a', '#2a8a7c', '#175660', '#ffe07a'], ['#c9843e', '#8a4632', '#4a2228', '#ffcf7a'], ['#7a7a3e', '#5a3450', '#2c1c3c', '#ffb060'], ['#e0b860', '#a87840', '#5a3a26', '#ffefb0'], ['#8fb8b0', '#4a7a9a', '#24425f', '#f4fbff']);
+SOL.push(['#ffe27a', 60], ['#ffe9b0', 72], ['#ffd08a', 50], ['#fff3c8', 78], ['#fff', 48]); NUB.push([.95, '#ffffff', '#8fd0c8'], [.55, '#ffe0b0', '#c9703a'], [.4, '#f3a07a', '#8a4a70'], [.5, '#fff0c8', '#c99a50'], [.85, '#ffffff', '#a9c3da']);
+REPN.push(['#fff', '#8fd0c8'], ['#ffe0b0', '#d98a4a'], ['#f0b08a', '#a8587a'], ['#fff0c8', '#d3a458'], ['#fff', '#a9c3da']);
+// Cara de Tang en el marcador: n = 3 contento, 2 tranquilo, 1 preocupado, 0 enfadado
+function animo(cv, n) {
+  const c = cv.getContext('2d'), w = cv.width; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, w, w); c.lineJoin = c.lineCap = 'round'; c.scale(w / 48, w / 48); O(c, ['#8a1c24', '#d9702a', '#4f93b8', '#2f9c82'][n], 24, 24, 24, 24, 0); c.save(); c.beginPath(); c.arc(24, 24, 22.6, 0, 7); c.clip(); c.translate(24, 29);
+  F(c, '#d92f30', 'M-24,24 Q-18,12 0,12 Q18,12 24,24Z'); F(c, '#f6e9cf', 'M-7,12 L0,20 L7,12Z', 1.2); O(c, '#fbe0c4', -13.5, 2, 3, 4.6, 1.3); O(c, '#fbe0c4', 13.5, 2, 3, 4.6, 1.3); O(c, n ? '#fbe0c4' : '#f7b8a0', 0, 1, 13, 14, 1.5);
+  F(c, '#ffd34d', 'M-14,-6 L-16,-19 L-8,-14 L-6,-26 L0,-17 L6,-26 L8,-14 L16,-19 L14,-6 Q0,-11 -14,-6Z', 1.5); O(c, '#d92f30', 0, -13.5, 2.4, 2.8, 0); O(c, '#d92f30', 0, -4.6, 1.3, 1.3, 0);
+  if (n === 3) { L(c, TINTA, 2, 'M-9,2 Q-6,-2.4 -3,2 M3,2 Q6,-2.4 9,2'); O(c, '#f59a8a', -8, 6, 2.8, 1.8, 0); O(c, '#f59a8a', 8, 6, 2.8, 1.8, 0); F(c, '#8a1c24', 'M-5,6.5 Q0,8 5,6.5 Q4,12.5 0,12.5 Q-4,12.5 -5,6.5Z', 1.2); }
+  else { for (const x of [-6, 6]) O(c, TINTA, x, 1.5, 1.9, n === 2 ? 2.3 : 2.6, 0); if (n === 2) L(c, TINTA, 1.7, 'M-9,-2.6 Q-6,-4 -3,-2.6 M3,-2.6 Q6,-4 9,-2.6 M-4,8 Q0,10.6 4,8'); else if (n === 1) { L(c, TINTA, 1.9, 'M-9.5,-1.6 L-3,-4 M3,-4 L9.5,-1.6 M-4,9.6 Q0,6.6 4,9.6'); F(c, '#9fe3f5', 'M12,-6 Q16,0 12.5,2.4 Q9,0 12,-6Z', 1); } else { L(c, TINTA, 2.3, 'M-10,-4 L-3,-1 M3,-1 L10,-4'); F(c, '#5a1018', 'M-5,11 Q0,5 5,11 Q0,12.6 -5,11Z', 1.2); } }
+  c.restore(); c.beginPath(); c.arc(24, 24, 22.6, 0, 7); c.strokeStyle = '#ffd34d'; c.lineWidth = 2.8; c.stroke();
+}
